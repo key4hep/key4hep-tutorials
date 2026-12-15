@@ -134,6 +134,33 @@ one of the low level readers.
 ::: 
 ::::
 
+### Reading a collection's cell ID encoding
+
+In EDM4hep files that store a collection's cell ID encoding, the encoding is a
+parameter in the file-level `metadata` frame. Use podio's
+`collMetadataParamName` helper together with `edm4hep.labels.CellIDEncoding`
+to retrieve it.
+
+```python
+import edm4hep
+from podio.reading import get_reader
+import ROOT
+
+reader = get_reader("test.root")
+metadata = reader.get("metadata")[0]
+collection_name = "ArcCollection"
+
+key = ROOT.podio.collMetadataParamName(
+    collection_name, edm4hep.labels.CellIDEncoding
+)
+
+encoding = metadata.get_parameter(str(key))
+print(encoding)
+```
+
+Replace `test.root` and `ArcCollection` with your file path and collection
+name. If the metadata frame does not contain the requested parameter,
+`get_parameter()` raises `KeyError`.
 
 ## Doxygen API documentation
 
